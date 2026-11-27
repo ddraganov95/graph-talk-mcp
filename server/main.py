@@ -270,6 +270,9 @@ def get_person_main_detail(main_detail_link: str) -> dict:
 
     return clean_response(data)
 
-if __name__ == "__main__":
+def main() -> None:
     mcp.run()
-    #print(find_person_id("14144051"))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gt-mcp"
+version = "0.1.0"
+description = "Graph Talk MCP server and its client"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.3",
+    "httpx>=0.28",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+client = ["claude-agent-sdk"]
+dev = ["pytest"]
+
+[project.scripts]
+gt-server = "server.main:main"
+gt-client = "client.main:main"
+
+[tool.setuptools.packages.find]
+include = ["graph_talk*", "server*", "client*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
