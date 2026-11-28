@@ -18,6 +18,10 @@ one repo because the server has a single consumer.
   `test_http_client.py` calls the live Graph Talk API and needs `.env`.
   Converting them to real pytest tests is a TODO.
 
+## Subagents
+- `person-profiler` (`.claude/agents/person-profiler.md`): one-page briefing for a person from a
+  client number or person ID. Read-only, masks bank/social-security/document numbers by default.
+
 ## Conventions
 - Tool responses go through `graph_talk.response_cleaner.clean_response`.
 - Person tools take the internal person ID (`ID-xxxx`), not the client number; use
